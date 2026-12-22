@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bautizo de Eithan André · 16 de enero de 2027</title>
-    <meta name="description" content="Sábado 16 de enero de 2027 · Parroquia de San Pedro, Tolimán, Qro. Abre la invitación para ver la ubicación y confirmar tu asistencia.">
+    <meta name="description" content="Sábado 16 de enero de 2027 · Parroquia de San Pedro, Tolimán, Qro. Abre la invitación para ver la ubicación y los detalles.">
     <meta name="theme-color" content="#2d6a9f">
 
     <!-- VISTA PREVIA AL COMPARTIR (WhatsApp, Facebook, etc.) -->
@@ -13,7 +13,7 @@
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Bautizo de Eithan André">
     <meta property="og:title" content="¡Estás invitado al bautizo de Eithan André!">
-    <meta property="og:description" content="Sábado 16 de enero de 2027 · Tolimán, Querétaro. Abre la invitación para ver ubicación y confirmar tu asistencia.">
+    <meta property="og:description" content="Sábado 16 de enero de 2027 · Tolimán, Querétaro. Abre la invitación para ver ubicación y detalles.">
     <meta property="og:url" content="https://miguelmtzglz.github.io/Baitizo-Eithan/">
     <meta property="og:image" content="https://miguelmtzglz.github.io/Baitizo-Eithan/og-preview.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -835,6 +835,179 @@
         .cierre-gracias { font-family: var(--cor); font-weight: 300; font-size: 24px; line-height: 1.4; color: rgba(255,255,255,.9); max-width: 330px; margin: 0 auto 22px; }
         .cierre .frase { font-family: var(--script); font-size: 30px; color: #f0d98a; text-shadow: none; }
         .cierre .banda { background: radial-gradient(55% 38% at 72% 22%, rgba(255,255,255,.16), transparent 72%), linear-gradient(160deg, #1f5a8c 0%, #4a94c9 55%, #2d6a9f 100%) !important; }
+
+        /* ===== Toque de bautizo: paloma, cruz, rayos de luz, burbujas, versículo ===== */
+        .orn-linea span .cruz { width: 15px; height: 15px; display: block; }
+        .orn .cruz { width: 22px; height: 22px; display: block; margin: 0 auto; }
+        .paloma-bl { display: block; width: 64px; margin: 0 auto 14px; color: #fff; filter: drop-shadow(0 0 14px rgba(255,255,255,.55)); }
+        .paloma-bl svg { width: 100%; height: auto; display: block; animation: aletea 4.8s ease-in-out infinite; transform-origin: 50% 70%; }
+        @keyframes aletea { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+        .rayos { position: absolute; left: 50%; top: -12%; width: 190%; height: 90%; transform: translateX(-50%); z-index: 0; pointer-events: none; opacity: .55;
+            background: repeating-conic-gradient(from 180deg at 50% 0%, rgba(255,255,255,.16) 0deg 4deg, transparent 4deg 15deg);
+            -webkit-mask-image: radial-gradient(60% 100% at 50% 0%, #000, transparent 75%); mask-image: radial-gradient(60% 100% at 50% 0%, #000, transparent 75%);
+            animation: rayosluz 9s ease-in-out infinite; }
+        @keyframes rayosluz { 0%,100% { opacity: .3; transform: translateX(-50%) scale(1); } 50% { opacity: .65; transform: translateX(-50%) scale(1.06); } }
+        .burbujas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .burbujas i { position: absolute; bottom: -24px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), rgba(255,255,255,.06) 62%); opacity: 0; animation: burbuja var(--t, 11s) linear var(--w, 0s) infinite; }
+        @keyframes burbuja { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .8; } 50% { transform: translate(14px,-45vh); } 100% { transform: translate(-10px,-105vh); opacity: 0; } }
+        .pantalla .pan-in { position: relative; z-index: 2; }
+        .versiculo { margin: 30px auto 6px; max-width: 320px; text-align: center; }
+        .versiculo span { display: block; font-family: var(--script); font-size: 30px; line-height: 1.25; color: #f0d98a; }
+        .versiculo small { display: block; margin-top: 8px; font-family: var(--mont); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+        @media (prefers-reduced-motion: reduce) { .paloma-bl svg, .rayos, .burbujas i { animation: none; } .burbujas { display: none; } }
+
+        /* ===== Fuente bautismal, concha y velas ===== */
+        .f-gota { animation: gota 3.2s ease-in infinite; transform-origin: 24px 4px; }
+        @keyframes gota { 0% { transform: translateY(-4px); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(14px); opacity: 1; } 78%,100% { transform: translateY(16px); opacity: 0; } }
+        .f-onda { opacity: 0; transform-origin: 24px 22px; animation: onda 3.2s ease-out infinite; }
+        .f-onda2 { animation-delay: .5s; }
+        @keyframes onda { 0%,68% { opacity: 0; transform: scale(.4); } 74% { opacity: .9; } 100% { opacity: 0; transform: scale(1.5); } }
+        .fuente-ic svg { width: 44px; height: 44px; overflow: visible; }
+        .it-ico svg use { stroke: currentColor; }
+        .velas { display: flex; justify-content: center; align-items: flex-end; gap: 26px; margin: 8px auto 10px; }
+        .vela { position: relative; display: block; width: 14px; }
+        .vela b { display: block; width: 14px; height: 46px; border-radius: 3px 3px 2px 2px; background: linear-gradient(90deg, #e9eef3, #fff 45%, #d7e2ec); box-shadow: 0 6px 16px rgba(255,255,255,.18); }
+        .vela:nth-child(2) b { height: 62px; } .vela:nth-child(2) .llama { bottom: 66px; }
+        .vela .llama { position: absolute; left: 50%; bottom: 50px; width: 10px; height: 20px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 50% 70%, #fff6c9, #f0d98a 55%, rgba(240,170,60,.7)); box-shadow: 0 0 18px 6px rgba(240,217,138,.55); transform-origin: 50% 100%; animation: llama 1.6s ease-in-out infinite; }
+        .vela:nth-child(2) .llama { animation-delay: -.5s; } .vela:nth-child(3) .llama { animation-delay: -1s; }
+        @keyframes llama { 0%,100% { transform: scale(1,1) rotate(-2deg); } 25% { transform: scale(.92,1.08) rotate(2deg); } 50% { transform: scale(1.05,.94) rotate(-1deg); } 75% { transform: scale(.95,1.06) rotate(2deg); } }
+        @media (prefers-reduced-motion: reduce) { .f-gota, .f-onda, .vela .llama { animation: none; } .f-gota { opacity: 1; } }
+
+        /* ===== Tema azul claro (color del tocadiscos) en las secciones ===== */
+        main > .sec:not(#cancion) { background: #dcebf7; color: #1b3a57; }
+        .js main > .sec:not(#cancion) .banda { background: linear-gradient(180deg, #e8f2fa 0%, #d3e6f5 60%, #dcebf7 100%) !important; }
+        main > .sec:not(#cancion)::before { border-color: rgba(185,154,74,.45); }
+        main > .sec:not(#cancion) .eyebrow { color: #a98532 !important; }
+        main > .sec:not(#cancion) :is(h1,h2,h3,h4,h5) { color: #1f5a8c; }
+        main > .sec:not(#cancion) .h2-b, main > .sec:not(#cancion) .hora, main > .sec:not(#cancion) .it-hora, main > .sec:not(#cancion) .ff-num, main > .sec:not(#cancion) .cd-num { color: #1f5a8c; }
+        main > .sec:not(#cancion) :is(p, .lead, .lead-grande, .direccion, .desc-lugar, .cd-sub, .cd-lab, small) { color: #3c5a74; }
+        main > .sec:not(#cancion) :is(.lugar, .padrino p, .cita-grande) { color: #1f5a8c; }
+        main > .sec:not(#cancion) .orn-linea i { background: rgba(185,154,74,.6); }
+        main > .sec:not(#cancion) .orn-linea span, main > .sec:not(#cancion) .orn, main > .sec:not(#cancion) .sec-num, main > .sec:not(#cancion) .icono-circ, main > .sec:not(#cancion) .padrino .ico, main > .sec:not(#cancion) .it-ico { color: #a98532; }
+        main > .sec:not(#cancion) .icono-circ { border-color: rgba(185,154,74,.6); }
+        main > .sec:not(#cancion) :is(.lugar-card, .padrino, .tarjeta-simple, .cd-box) { background: #fff; border-color: rgba(185,154,74,.45); box-shadow: 0 16px 34px -22px rgba(31,90,140,.5); }
+        main > .sec:not(#cancion) .it-item::after { background: rgba(31,90,140,.25); }
+        main > .sec:not(#cancion) .it-dot { background: #1f5a8c; box-shadow: 0 0 0 6px rgba(31,90,140,.15); }
+        main > .sec:not(#cancion) .btn { background: #1f5a8c; color: #fff; border-color: #1f5a8c; }
+        main > .sec:not(#cancion) .btn-sec, main > .sec:not(#cancion) .btn-ghost { background: transparent; color: #1f5a8c; border-color: rgba(31,90,140,.5); }
+        main > .sec:not(#cancion) .versiculo span { color: #a98532; }
+        main > .sec:not(#cancion) .versiculo small { color: #4a6680; }
+        main > .sec:not(#cancion) strong { color: #1f5a8c; }
+
+        main > .sec:not(#cancion) .guarda { background: linear-gradient(160deg, #cfe3f3, #e6f0f9) !important; border: 1px solid rgba(185,154,74,.4); }
+        main > .sec:not(#cancion) .guarda::before, main > .sec:not(#cancion) .guarda::after { border-color: rgba(31,90,140,.14); }
+        main > .sec:not(#cancion) .ff-lado { color: #1f5a8c; border-color: rgba(31,90,140,.4); }
+        main > .sec:not(#cancion) .ff-anio { color: #a98532; }
+        main > .sec:not(#cancion) .cd-unit, main > .sec:not(#cancion) #cd-label { color: #4a6680 !important; }
+        main > .sec:not(#cancion) #cd-label { color: #a98532 !important; }
+        main > .sec:not(#cancion) .cd-box + .cd-box { border-left-color: rgba(185,154,74,.6) !important; }
+        main > .sec:not(#cancion) .cita-tarjeta .cita-grande { color: #fff; }
+        main > .sec:not(#cancion) .cita-tarjeta .cita-firma, main > .sec:not(#cancion) .cita-tarjeta .orn { color: #f0d98a; }
+        main > .sec:not(#cancion) .vacia { background: rgba(31,90,140,.07); border-color: rgba(185,154,74,.75); }
+        main > .sec:not(#cancion) .vacia-txt { color: #1f5a8c; }
+        main > .sec:not(#cancion) .vacia-txt span { color: #a98532; }
+        main > .sec:not(#cancion) .vacia-txt small { color: #4a6680; }
+        main > .sec:not(#cancion) .tf-num { color: #1f5a8c; }
+
+        /* ===== Todo en el mismo azul claro (portada y cierre) ===== */
+        #portada { background-color: #dcebf7 !important; background-image: radial-gradient(60% 40% at 72% 20%, rgba(255,255,255,.7), transparent 72%), linear-gradient(180deg, #e8f2fa 0%, #d3e6f5 60%, #dcebf7 100%) !important; }
+        #portada::before { display: none !important; }
+        .cortina { background: #dcebf7 !important; }
+        #portada .marco-fino { border-color: rgba(185,154,74,.55); }
+        #portada .orn-linea i, .cierre .orn-linea i { background: rgba(185,154,74,.6); }
+        #portada .orn-linea span, .cierre .orn, .cierre .orn-linea span { color: #a98532; }
+        #portada .pan-de, .cierre-et { color: #4a6680; }
+        #portada .pan-nombre, #portada .pan-nombre span, .cierre-nombre { color: #1f5a8c; text-shadow: none; }
+        #portada .pan-ap { color: #3c5a74; text-shadow: none; }
+        #portada .pan-fecha-lisa, .cierre-fecha { color: #a98532; }
+        #portada .btn-abrir { color: #fff; background: #1f5a8c; border-color: #1f5a8c; }
+        #portada .btn-abrir:hover { background: #174a75; }
+        #portada .pie-portada { color: #6b869c; }
+        #portada .paloma-bl, .cierre .paloma-bl { color: #1f5a8c; filter: drop-shadow(0 0 10px rgba(31,90,140,.25)); }
+        #portada .rayos { background: repeating-conic-gradient(from 180deg at 50% 0%, rgba(255,255,255,.75) 0deg 4deg, transparent 4deg 15deg); }
+        #portada .burbujas i { border-color: rgba(31,90,140,.35); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(120,170,215,.12) 62%); }
+        .cierre .banda { background: linear-gradient(180deg, #e8f2fa 0%, #d3e6f5 60%, #dcebf7 100%) !important; }
+        .cierre { background: #dcebf7; }
+        main > .cierre::before { border-color: rgba(185,154,74,.45); }
+        .cierre-gracias { color: #3c5a74; }
+        .cierre .frase { color: #a98532; }
+        .cierre .cierre-nombre { text-shadow: none; }
+        .vela b { background: linear-gradient(90deg, #f4f8fc, #fff 45%, #cfdceb); box-shadow: 0 6px 16px rgba(31,90,140,.25); border: 1px solid rgba(31,90,140,.15); }
+        .vela .llama { box-shadow: 0 0 18px 6px rgba(240,190,70,.5); }
+
+        /* ===== Presentación en el mismo azul claro ===== */
+        #inicio .velo-claro { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(220,235,247,.12) 0%, rgba(220,235,247,.5) 38%, rgba(220,235,247,.82) 100%); }
+        #inicio .rayos { background: repeating-conic-gradient(from 180deg at 50% 0%, rgba(255,255,255,.7) 0deg 4deg, transparent 4deg 15deg); }
+        #inicio .marco-fino { border-color: rgba(185,154,74,.55); }
+        #inicio .esq { border-color: #b99a4a; }
+        #inicio .pan-de, #inicio .pan-anio { color: #4a6680; text-shadow: none; }
+        #inicio .pan-nombre, #inicio .pan-nombre span { color: #1f5a8c; text-shadow: none; }
+        #inicio .pan-ap, #inicio .saludo { color: #3c5a74; text-shadow: none; }
+        #inicio .saludo strong { color: #1f5a8c; }
+        #inicio .pan-fecha .lab { color: #4a6680; } #inicio .pan-fecha .num { color: #1f5a8c; text-shadow: none; }
+        #inicio .pan-anio { color: #a98532; }
+        #inicio .orn-linea i { background: rgba(185,154,74,.6); }
+        #inicio .orn-linea span { color: #a98532; }
+        #inicio .paloma-bl { color: #1f5a8c; filter: drop-shadow(0 0 10px rgba(31,90,140,.25)); }
+        #inicio .pan-cta { color: #1f5a8c; }
+        #inicio .burbujas i { border-color: rgba(31,90,140,.35); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(120,170,215,.12) 62%); }
+
+        /* ===== Guarda la fecha: detalle ===== */
+        .gf-orn { margin: 30px auto 24px; }
+        .gf-detalle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 4px; }
+        .gf-item { padding: 4px 6px; text-align: center; }
+        .gf-item + .gf-item { border-left: 1px solid rgba(185,154,74,.5); }
+        .gf-et { display: block; font-family: var(--mont); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: #a98532; min-height: 26px; }
+        .gf-item b { display: block; margin: 8px 0 6px; font-family: var(--cor); font-weight: 500; font-size: 24px; line-height: 1.1; color: #1f5a8c; }
+        .gf-item small { display: block; font-family: var(--mont); font-size: 11px; line-height: 1.4; color: #4a6680; }
+        .gf-lugar { margin-top: 26px; font-family: var(--script); font-size: 30px; color: #1f5a8c; }
+
+        /* ===== Botones en el mismo azul claro ===== */
+        main > .sec .btn, main > .sec .btn-light, main > .sec .btn-primary, #portada .btn-abrir { background: #eef5fb !important; color: #1f5a8c !important; border: 1px solid rgba(185,154,74,.8) !important; box-shadow: 0 8px 20px -12px rgba(31,90,140,.45) !important; }
+        main > .sec .btn:hover, #portada .btn-abrir:hover { background: #fff !important; }
+        .disco-btn { background: #eef5fb; color: #1f5a8c; border: 1px solid rgba(185,154,74,.8); box-shadow: 0 8px 16px -8px rgba(31,90,140,.5); }
+        .brazo-base { background: #eef5fb; border: 1px solid rgba(185,154,74,.8); box-shadow: 0 4px 10px -4px rgba(31,90,140,.5); }
+        .brazo i { background: #eef5fb; border: 1px solid rgba(185,154,74,.8); }
+        .brazo { background: #b99a4a; }
+
+        /* ===== Palomas doradas ===== */
+        #portada .paloma-bl, #inicio .paloma-bl, .cierre .paloma-bl, .paloma-bl { color: #c9a24a; filter: drop-shadow(0 0 10px rgba(201,162,74,.45)); }
+
+        /* ===== Padrinos sin cuadros ===== */
+        main > .sec .padrino, #padrinos .padrino { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 6px 0 !important; border-radius: 0 !important; }
+        #padrinos .padrino + .padrino { margin-top: 8px; }
+        #padrinos .padrino + .padrino::before { content: ''; display: block; width: 46px; height: 1px; margin: 0 auto 18px; background: rgba(185,154,74,.7); }
+        #padrinos .padrino .ico { display: none; }
+
+        /* ===== Palomas blancas (con sombra azul para que se vean) ===== */
+        .paloma-bl, #portada .paloma-bl, #inicio .paloma-bl, .cierre .paloma-bl { color: #fff; filter: drop-shadow(0 0 1px rgba(31,90,140,.9)) drop-shadow(0 2px 6px rgba(31,90,140,.45)); }
+
+        .paloma-bl, #portada .paloma-bl, #inicio .paloma-bl, .cierre .paloma-bl { filter: drop-shadow(0 0 1.2px #3a79ad) drop-shadow(0 0 1.2px #3a79ad) drop-shadow(0 3px 8px rgba(31,90,140,.5)); }
+
+        .paloma-bl svg { filter: drop-shadow(0 0 1px #2f6ea3) drop-shadow(0 0 1px #2f6ea3) drop-shadow(0 3px 7px rgba(31,90,140,.45)); }
+
+        /* ===== Recuadros y fotos en el mismo azul claro ===== */
+        main > .sec .cita-tarjeta { background: linear-gradient(145deg, #eef5fb, #cfe3f3) !important; border: 1px solid rgba(185,154,74,.6) !important; box-shadow: 0 18px 38px -22px rgba(31,90,140,.5) !important; }
+        main > .sec .cita-tarjeta .ct-circ { border-color: rgba(185,154,74,.6); }
+        main > .sec:not(#cancion) .cita-tarjeta .cita-grande { color: #1f5a8c; }
+        main > .sec:not(#cancion) .cita-tarjeta .cita-firma, main > .sec:not(#cancion) .cita-tarjeta .orn { color: #a98532; }
+        main > .sec .cita-tarjeta .cita-linea { background: rgba(185,154,74,.8); }
+        .foto-div { background: #dcebf7 !important; }
+        .foto-div.vacia .fd-marco { background: rgba(31,90,140,.07) !important; border: 1px dashed rgba(185,154,74,.8) !important; }
+        .foto-div .vacia-txt, .foto-div .vacia-txt b { color: #1f5a8c; }
+        .foto-div .vacia-txt span { color: #a98532; }
+        .foto-div .vacia-txt small { color: #4a6680; }
+        .fd-velo { background: linear-gradient(to bottom, rgba(220,235,247,.05), rgba(220,235,247,.12) 40%, rgba(220,235,247,.88) 100%) !important; }
+        .fd-cita { color: #1f5a8c !important; text-shadow: 0 1px 12px rgba(255,255,255,.7) !important; }
+        .fd-firma, .fd-num { color: #a98532 !important; text-shadow: none !important; }
+        .tarjeta-foto::after { background: linear-gradient(to top, rgba(220,235,247,.9), transparent) !important; }
+        .tarjeta-foto.vacia::after { display: none; }
+        .tf-nombre { color: #1f5a8c !important; text-shadow: 0 1px 10px rgba(255,255,255,.6) !important; }
+        .tf-fecha { color: #3c5a74 !important; }
+        .tf-num { color: #1f5a8c !important; text-shadow: none !important; }
+        #galeria .galeria figure img { border: 1px solid rgba(185,154,74,.5); }
+
+        .tarjeta-foto.vacia .tf-pie { display: none !important; }
     </style>
 </head>
 <body class="lock">
@@ -852,13 +1025,19 @@
             <circle cx="39" cy="39" r="2.5" fill="#ff8a80" opacity="0.6"/>
             <circle cx="61" cy="39" r="2.5" fill="#ff8a80" opacity="0.6"/>
             <path d="M 47,52 Q 50,47 53,52 Z" fill="#fcd8c1" stroke="#cbd5e1" stroke-width="0.5"/>
-        </symbol></defs></svg>
+        </symbol>
+        <symbol id="concha" viewBox="0 0 24 24"><path d="M3 15C3 8.5 7 4 12 4s9 4.5 9 11c0 1.4-1.6 2.5-3.2 2.5H6.2C4.6 17.5 3 16.4 3 15z"/><path d="M12 4v13.5M12 17.5L7.2 6M12 17.5L16.8 6M12 17.5L4.4 10.2M12 17.5l7.6-7.3"/><path d="M8.5 17.5v2.3h7v-2.3"/></symbol>
+        <symbol id="cruz" viewBox="0 0 24 24"><path fill="currentColor" d="M10.5 1.5h3v6.5h6v3h-6v12.5h-3V11h-6V8h6z"/></symbol>
+        <symbol id="paloma" viewBox="0 0 64 48"><g fill="currentColor"><path d="M4 30c8-1 16-4 23-11 0-5 3-9 8-10-1 4 1 7 5 8 5-5 12-6 21-3-7 1-11 5-13 10-4 11-14 17-27 14-6-1-12-4-17-8z" opacity=".95"/><path d="M27 19c-4-9-2-16 6-18-1 6 0 11 5 16z" opacity=".8"/><path d="M33 31c-8 4-16 3-22-2 7 0 14-1 22 2z" opacity=".6"/></g><circle cx="49" cy="10" r="1.2" fill="#1f5a8c"/></symbol>
+    </defs></svg>
 
     <!-- ============ PORTADA ============ -->
     <div id="portada" class="pantalla" role="dialog" aria-label="Invitación al bautizo de Eithan André">
         <div class="marco-fino"></div>
+        <div class="rayos" aria-hidden="true"></div><div class="burbujas" aria-hidden="true"></div>
         <div class="pan-in">
-            <div class="orn-linea enf" style="--d:.1s" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+            <div class="paloma-bl enf" style="--d:.05s" aria-hidden="true"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#paloma"/></svg></div>
+            <div class="orn-linea enf" style="--d:.1s" aria-hidden="true"><i></i><span><svg class="cruz" viewBox="0 0 24 24" aria-hidden="true"><use href="#cruz"/></svg></span><i></i></div>
             <p class="pan-de enf" style="--d:.35s">Bautizo de</p>
             <div class="pan-nombre" aria-hidden="true"><span class="enf" style="--d:.6s">Eithan</span><span class="enf" style="--d:.85s">André</span></div>
             <p class="pan-ap enf" style="--d:1.15s">Martínez Reséndiz</p>
@@ -876,13 +1055,15 @@
         <!-- ============ PRESENTACIÓN ============ -->
         <header class="pantalla" id="inicio">
             <div class="marco-fino"></div><span class="esq esq-a"></span><span class="esq esq-b"></span>
+            <div class="rayos" aria-hidden="true"></div><div class="velo-claro" aria-hidden="true"></div><div class="burbujas" aria-hidden="true"></div>
             <div class="pan-in">
+                <div class="paloma-bl enf-h" style="--d:.05s" aria-hidden="true"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#paloma"/></svg></div>
                 <div class="pan-angel enf-h" style="--d:.1s"><div class="angel anim-float" role="img" aria-label="Angelito"><svg viewBox="0 0 100 100"><use href="#angelito"/></svg></div></div>
-                <div class="orn-linea enf-h" style="--d:.3s" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+                <div class="orn-linea enf-h" style="--d:.3s" aria-hidden="true"><i></i><span><svg class="cruz" viewBox="0 0 24 24" aria-hidden="true"><use href="#cruz"/></svg></span><i></i></div>
                 <p class="pan-de enf-h" style="--d:.5s">El bautizo de</p>
                 <h1 class="pan-nombre"><span class="enf-h" style="--d:.75s">Eithan</span><span class="enf-h" style="--d:1s">André</span></h1>
                 <p class="pan-ap enf-h" style="--d:1.3s">Martínez Reséndiz</p>
-                <div class="orn-linea enf-h" style="--d:1.55s;margin-top:30px" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+                <div class="orn-linea enf-h" style="--d:1.55s;margin-top:30px" aria-hidden="true"><i></i><span><svg class="cruz" viewBox="0 0 24 24" aria-hidden="true"><use href="#cruz"/></svg></span><i></i></div>
                 <div class="pan-fecha enf-h" style="--d:1.7s"><span class="lab">Sábado</span><span class="num">16</span><span class="lab">Enero</span></div>
                 <p class="pan-anio enf-h" style="--d:1.85s">2027</p>
                 <!-- Saludo personalizado: aparece solo si el enlace trae ?invitado=Nombre -->
@@ -898,8 +1079,9 @@
             <div class="wrap">
                 <span class="eyebrow reveal">Un momento para siempre</span>
                 <h2 class="h2 h2-dos reveal d1"><span class="h2-a">Hoy comienza</span><span class="h2-b">una historia bendecida</span></h2>
-                <div class="orn-linea reveal d2" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+                <div class="orn-linea reveal d2" aria-hidden="true"><i></i><span><svg class="cruz" viewBox="0 0 24 24" aria-hidden="true"><use href="#cruz"/></svg></span><i></i></div>
                 <p class="lead lead-grande reveal d2">Con el corazón lleno de alegría, queremos compartir contigo el día en que Eithan André recibirá el sacramento del Bautismo, el primer paso de su camino de fe. Tu presencia es nuestro mejor regalo.</p>
+                <p class="versiculo reveal d3"><span>“Dejen que los niños vengan a mí.”</span><small>Marcos 10:14</small></p>
                 <figure class="tarjeta-foto reveal d3" id="foto-bienv" hidden>
                     <div class="tf-img"></div><span class="tf-num" aria-hidden="true">01</span>
                     <figcaption class="tf-pie"><span class="tf-nombre">Eithan André</span><span class="tf-fecha">16 · 01 · 2027</span></figcaption>
@@ -926,11 +1108,13 @@
                         <span class="ff-lado">Sábado</span><span class="ff-num">16</span><span class="ff-lado">Enero</span>
                     </div>
                     <p class="ff-anio" aria-hidden="true">2027</p>
-                    <p class="muted" style="margin-top:26px;font-size:15px">Agrégala a tu calendario y te avisamos un día antes.</p>
-                    <div class="btn-row">
-                        <a class="btn btn-light" id="cal-google" href="#" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a>
-                        <a class="btn btn-light" id="cal-ics" href="#" download="bautizo-eithan-andre.ics">🍎 iPhone / Outlook</a>
+                    <div class="orn-linea gf-orn" aria-hidden="true"><i></i><span><svg class="cruz" viewBox="0 0 24 24"><use href="#cruz"/></svg></span><i></i></div>
+                    <div class="gf-detalle">
+                        <div class="gf-item"><span class="gf-et">Ceremonia</span><b>11:00 AM</b><small>Parroquia de San Pedro</small></div>
+                        <div class="gf-item"><span class="gf-et">Sesión fotográfica</span><b>1:30 PM</b><small>Con familia y padrinos</small></div>
+                        <div class="gf-item"><span class="gf-et">Recepción</span><b>2:30 PM</b><small>Horno de cal</small></div>
                     </div>
+                    <p class="gf-lugar">Tolimán, Querétaro</p>
                 </div>
             </div>
         </section>
@@ -955,13 +1139,13 @@
         <section class="sec alt" id="ceremonia">
             <div class="wrap">
                 <span class="sec-num reveal" aria-hidden="true">01</span>
-                <div class="icono-circ reveal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M2 21h20"/></svg></div>
+                <div class="icono-circ fuente-ic reveal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="f-gota" d="M24 4c2.2 3 3.4 5 3.4 6.8a3.4 3.4 0 0 1-6.8 0C20.6 9 21.8 7 24 4z" fill="currentColor" stroke="none"/><path d="M9 22h30c0 6-5 10-11 10h-8c-6 0-11-4-11-10z"/><path d="M24 32v7M17 42h14M20 39h8"/><ellipse class="f-onda" cx="24" cy="22" rx="6" ry="1.6"/><ellipse class="f-onda f-onda2" cx="24" cy="22" rx="6" ry="1.6"/></svg></div>
                 <span class="eyebrow reveal">Ceremonia religiosa</span>
                 <h2 class="h2 reveal d1">Mi Bautizo</h2>
                 <div class="lugar-card reveal d2">
                     <p class="lugar">Parroquia de San Pedro</p>
                     <p class="direccion">Riva Palacio s/n, Col. Centro, C.P. 76600, Tolimán, Qro.</p>
-                    <span class="hora">12:00 PM</span>
+                    <span class="hora">11:00 AM</span>
                     <p class="desc-lugar">Acompáñanos a compartir la bendición de este sacramento.</p>
                     <a class="btn btn-light" href="https://maps.google.com/?q=Parroquia+de+San+Pedro+Apostol+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Ver ubicación</a>
                 </div>
@@ -1017,8 +1201,8 @@
                 <p class="lead lead-grande reveal d2">Cada momento ha sido preparado con mucho cariño.</p>
                 <div class="timeline reveal d2">
                     <div class="it-item">
-                        <span class="it-hora">12:00 PM</span><span class="it-dot"></span>
-                        <div><span class="it-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M2 21h20"/></svg></span><h5>Ceremonia</h5><p>Parroquia de San Pedro</p></div>
+                        <span class="it-hora">11:00 AM</span><span class="it-dot"></span>
+                        <div><span class="it-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#concha"/></svg></span><h5>Ceremonia</h5><p>Parroquia de San Pedro</p></div>
                     </div>
                     <div class="it-item">
                         <span class="it-hora">1:30 PM</span><span class="it-dot"></span>
@@ -1038,9 +1222,8 @@
                 <span class="eyebrow reveal">Con la bendición de mis</span>
                 <h2 class="h2 h2-script h2-padrinos reveal d1">Padrinos</h2>
                 <div class="padrinos reveal d2">
-                    <div class="padrino"><span class="ico" aria-hidden="true">✦</span><p>Marlene González</p></div>
-                    <!-- PENDIENTE: agregar el apellido de Guadalupe -->
-                    <div class="padrino"><span class="ico" aria-hidden="true">✦</span><p>Guadalupe</p></div>
+                    <div class="padrino"><span class="ico" aria-hidden="true">✦</span><p>Marlenne González Hernández</p></div>
+                    <div class="padrino"><span class="ico" aria-hidden="true">✦</span><p>J. Guadalupe Martínez García</p></div>
                 </div>
                 <span class="orn reveal d3" aria-hidden="true" style="margin-top:34px">✦</span>
             </div>
@@ -1060,27 +1243,6 @@
                 </div>
                 <!-- Fotos: fotos/galeria1.jpg … galeria6.jpg (o lista CONFIG.fotos) -->
                 <div class="galeria reveal d2" id="galeria-grid"></div>
-            </div>
-        </section>
-
-        <!-- ============ CÓDIGO DE VESTIMENTA (se muestra solo si lo llenas en CONFIG) ============ -->
-        <section class="sec" id="vestimenta">
-            <div class="wrap">
-                <i class="vt-arco" aria-hidden="true"></i>
-                <span class="vt-ico reveal" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8.5 3 3 5.5l1.6 4.2L7 8.8V20h10V8.8l2.4.9L21 5.5 15.5 3c-.5 1.4-1.9 2.3-3.5 2.3S9 4.4 8.5 3z"/></svg>
-                </span>
-                <span class="eyebrow reveal d1">Código de vestimenta</span>
-                <h2 class="h2 vt-titulo reveal d1" id="vest-titulo">Formal</h2>
-                <p class="lead reveal d2" id="vest-texto">Nos encantará verte con un look especial para celebrar juntos este día.</p>
-                <div class="vt-tarjeta reveal d3">
-                    <span class="vt-et">Vestimenta sugerida</span>
-                    <p class="vt-sub" id="vest-sub">Formal · Tonos claros</p>
-                    <div class="vt-colores" aria-hidden="true">
-                        <i style="background:#f4f1ea"></i><i style="background:#f0d98a"></i><i style="background:#a9cdea"></i><i style="background:#6fa3d0"></i>
-                    </div>
-                    <p class="vt-nota">Colores suaves, neutros y elegantes</p>
-                </div>
             </div>
         </section>
 
@@ -1120,70 +1282,7 @@
             <div class="fd-chispas" aria-hidden="true"></div>
         </section>
 
-        <section class="sec alt" id="confirmar" aria-labelledby="rsvp-titulo">
-            <div class="wrap">
-                <div class="orn-linea reveal" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-                <span class="eyebrow reveal d1">Tu lugar nos importa</span>
-                <h2 class="h2 rsvp-h2 reveal d1" id="rsvp-titulo">¿Nos acompañas?</h2>
-                <p class="lead reveal d2">Hemos preparado esta invitación especialmente para ustedes. Por favor confirma antes del <strong>5 de enero</strong>.</p>
 
-                <div class="rsvp-card reveal d3">
-                    <div class="orn-linea oscuro" aria-hidden="true"><i></i><span>✦</span><i></i></div>
-                    <span class="eyebrow rc-eyebrow">Invitación personalizada</span>
-                    <p class="rc-nombre" id="rc-nombre">Invitado especial</p>
-                    <p class="rc-lugares" id="rc-lugares" hidden></p>
-                    <div class="rc-aviso" id="rc-aviso" hidden>
-                        <span class="rc-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                        <div><b>Selecciona quiénes asistirán</b><p>Activa la casilla únicamente de cada invitado que nos acompañará.</p></div>
-                    </div>
-                    <form id="rsvp-form" novalidate>
-                        <fieldset class="seg">
-                            <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">¿Podrás asistir?</legend>
-                            <label><input type="radio" name="respuesta" id="r-si" value="si" checked><span>✅ Sí asistiré</span></label>
-                            <label><input type="radio" name="respuesta" id="r-no" value="no"><span>No podré asistir</span></label>
-                        </fieldset>
-
-                        <div class="field">
-                            <label class="lbl" for="rsvp-nombre">Tu nombre o el de tu familia</label>
-                            <input class="campo" type="text" id="rsvp-nombre" maxlength="60" autocomplete="name" placeholder="Ej. Familia Pérez López">
-                            <p class="err" id="err-nombre" role="alert" hidden>Escribe tu nombre para poder confirmar.</p>
-                        </div>
-
-                        <!-- Si el enlace trae ?nombres=Ana,Luis se muestran casillas por persona -->
-                        <div class="field" id="grupo-nombres" hidden>
-                            <span class="lbl">Marca quiénes asistirán</span>
-                            <div id="lista-nombres"></div>
-                            <p class="err" id="err-personas" role="alert" hidden>Marca al menos una persona.</p>
-                        </div>
-
-                        <div class="field" id="grupo-personas">
-                            <label class="lbl" for="rsvp-personas">¿Cuántas personas asistirán?</label>
-                            <select class="campo" id="rsvp-personas"></select>
-                            <p class="ayuda" id="pases-nota" hidden></p>
-                        </div>
-
-                        <a class="btn btn-primary" id="btn-wa" href="https://wa.me/524462188345" target="_blank" rel="noopener noreferrer">💬 Confirmar por WhatsApp</a>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ TU LUGAR (solo aparece con enlace ?mesa=8) ============ -->
-        <section class="sec" id="tu-lugar" hidden>
-            <div class="wrap">
-                <span class="eyebrow reveal">Todo listo para ti</span>
-                <h2 class="h2 lugar-h2 reveal d1">Tu lugar</h2>
-                <p class="lead reveal d2">Aquí puedes consultar tu mesa y lugar asignado.</p>
-                <div class="mesa-marco reveal d3">
-                    <div class="mesa-int">
-                        <span class="mesa-fam"><span id="mesa-fam">Invitado especial</span> <em aria-hidden="true">✦</em></span>
-                        <span class="mesa-et">Mesa</span>
-                        <span class="mesa-num" id="mesa-num">00</span>
-                        <div class="mesa-lista" id="mesa-lista"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- ============ NUESTRA CANCIÓN ============ -->
         <section class="sec" id="cancion">
@@ -1207,11 +1306,13 @@
         <footer class="cierre">
             <div class="fd-chispas" aria-hidden="true"></div>
             <div class="wrap">
-                <span class="orn reveal" aria-hidden="true" style="margin:0 auto 22px">✦</span>
+                <span class="paloma-bl reveal" aria-hidden="true" style="margin:0 auto 14px"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#paloma"/></svg></span>
+                <span class="orn reveal" aria-hidden="true" style="margin:0 auto 22px"><svg class="cruz" viewBox="0 0 24 24" aria-hidden="true"><use href="#cruz"/></svg></span>
                 <span class="cierre-et reveal d1">Bautizo de</span>
                 <p class="cierre-nombre reveal d2">Eithan André</p>
                 <p class="cierre-fecha reveal d3">16 · 01 · 2027</p>
                 <p class="cierre-gracias reveal d3">Gracias por formar parte de nuestra historia.</p>
+                <div class="velas reveal d3" aria-hidden="true"><span class="vela"><i class="llama"></i><b></b></span><span class="vela"><i class="llama"></i><b></b></span><span class="vela"><i class="llama"></i><b></b></span></div>
             </div>
         </footer>
     </main>
@@ -1232,14 +1333,14 @@
             bebe: 'Eithan André Martínez Reséndiz',
             fechaTexto: 'sábado 16 de enero de 2027',
             maxPersonas: 10,
-            // 12:00 PM hora de México (UTC-6)
-            inicio: new Date('2027-01-16T12:00:00-06:00'),
-            // Para el calendario (en UTC): 12:00 a 16:00 hora de México
-            calInicio: '20270116T180000Z',
-            calFin: '20270116T220000Z',
+            // 11:00 AM hora de México (UTC-6)
+            inicio: new Date('2027-01-16T11:00:00-06:00'),
+            // Para el calendario (en UTC): 11:00 a 15:00 hora de México
+            calInicio: '20270116T170000Z',
+            calFin: '20270116T210000Z',
             calTitulo: 'Bautizo de Eithan André',
             calLugar: 'Parroquia de San Pedro, Riva Palacio s/n, Col. Centro, 76600 Tolimán, Qro.',
-            calDetalle: 'Misa 12:00 PM en la Parroquia de San Pedro. Sesión fotográfica 1:30 PM. Recepción 2:30 PM en Horno de cal, Tolimán.',
+            calDetalle: 'Misa 11:00 AM en la Parroquia de San Pedro. Sesión fotográfica 1:30 PM. Recepción 2:30 PM en Horno de cal, Tolimán.',
 
             // Foto de portada (opcional). Ej: 'fotos/portada.jpg'
             portada: 'fotos/portada.jpg',
@@ -1385,10 +1486,6 @@
                 f.appendChild(img); grid.appendChild(f);
             }
         })();
-        if (CONFIG.vestimenta && (CONFIG.vestimenta.titulo || CONFIG.vestimenta.texto)) {
-            if (CONFIG.vestimenta.titulo) { $('vest-titulo').textContent = CONFIG.vestimenta.titulo; $('vest-sub').textContent = CONFIG.vestimenta.titulo; }
-            if (CONFIG.vestimenta.texto) $('vest-texto').textContent = CONFIG.vestimenta.texto;
-        }
         if (CONFIG.regalos) {
             $('regalos-btn').href = CONFIG.regalos;
             $('regalos').hidden = false;
@@ -1415,142 +1512,8 @@
         if (invitado) {
             $('saludo-nombre').textContent = invitado;
             $('saludo').hidden = false;
-            $('rsvp-nombre').value = invitado;
-            $('rc-nombre').textContent = invitado;
-        }
-        if (pases) {
-            $('rc-lugares').innerHTML = 'Hemos reservado <strong>' + pases + (pases === 1 ? ' lugar' : ' lugares') + '</strong> para ustedes.';
-            $('rc-lugares').hidden = false;
-        }
-        if (nombres.length) $('rc-aviso').hidden = false;
-        var mesa = limpiar(params.get('mesa'), 6);
-        if (mesa) {
-            var asientos = limpiar(params.get('asientos'), 100).split(',').map(function (n) { return limpiar(n, 4); });
-            $('mesa-num').textContent = /^\d$/.test(mesa) ? '0' + mesa : mesa;
-            if (invitado) $('mesa-fam').textContent = invitado;
-            var ml = $('mesa-lista');
-            nombres.forEach(function (n, i) {
-                var p = document.createElement('p');
-                p.textContent = n + (asientos[i] ? ' · Asiento ' + asientos[i] : '');
-                ml.appendChild(p);
-            });
-            if (!nombres.length) ml.hidden = true;
-            $('tu-lugar').hidden = false;
         }
 
-
-        var selPersonas = $('rsvp-personas');
-        var modoNombres = nombres.length > 0;
-        if (modoNombres) {
-            var lista = $('lista-nombres');
-            nombres.forEach(function (n, i) {
-                var lab = document.createElement('label'); lab.className = 'chk';
-                var inp = document.createElement('input'); inp.type = 'checkbox'; inp.value = n; inp.checked = true; inp.name = 'asistente';
-                var sp = document.createElement('span'); sp.textContent = n;
-                lab.appendChild(inp); lab.appendChild(sp); lista.appendChild(lab);
-            });
-        } else {
-            var maxP = pases || CONFIG.maxPersonas;
-            for (var i = 1; i <= maxP; i++) {
-                var op = document.createElement('option');
-                op.value = String(i);
-                op.textContent = i + (i === 1 ? ' persona' : ' personas');
-                selPersonas.appendChild(op);
-            }
-            if (pases) {
-                selPersonas.value = String(pases);
-                $('pases-nota').textContent = 'Tu invitación incluye ' + pases + (pases === 1 ? ' lugar.' : ' lugares.');
-                $('pases-nota').hidden = false;
-            }
-        }
-
-        /* ====== CONFIRMACIÓN POR WHATSAPP ====== */
-        var btnWA = $('btn-wa');
-        var inputNombre = $('rsvp-nombre');
-
-        function marcados() {
-            return Array.prototype.slice.call(document.querySelectorAll('#lista-nombres input:checked')).map(function (c) { return c.value; });
-        }
-
-        function armarMensaje() {
-            var asiste = $('r-si').checked;
-            var nombre = limpiar(inputNombre.value, 60);
-            var m;
-            if (asiste) {
-                m = '¡Hola! Confirmo con mucha alegría nuestra asistencia al bautizo de ' + CONFIG.bebe + ' para el ' + CONFIG.fechaTexto + '. ✨';
-                if (nombre) m += '\n\nNombre: ' + nombre;
-                if (modoNombres) {
-                    var sel = marcados();
-                    m += '\nAsistirán (' + sel.length + '): ' + sel.join(', ');
-                } else {
-                    m += '\nNúmero de personas: ' + (parseInt(selPersonas.value, 10) || 1);
-                }
-            } else {
-                m = '¡Hola! Lamentablemente no podremos acompañarlos en el bautizo de ' + CONFIG.bebe + ' el ' + CONFIG.fechaTexto + '. Les enviamos un abrazo muy grande. 💙';
-                if (nombre) m += '\n\nNombre: ' + nombre;
-            }
-            return m;
-        }
-
-        function actualizarWA() {
-            var asiste = $('r-si').checked;
-            $('grupo-personas').hidden = !asiste || modoNombres;
-            $('grupo-nombres').hidden = !asiste || !modoNombres;
-            btnWA.textContent = asiste ? '💬 Confirmar por WhatsApp' : '💬 Avisar por WhatsApp';
-            btnWA.href = 'https://wa.me/' + CONFIG.telefono + '?text=' + encodeURIComponent(armarMensaje());
-        }
-
-        $('rsvp-form').addEventListener('input', actualizarWA);
-        $('rsvp-form').addEventListener('change', function () {
-            actualizarWA();
-            if (marcados().length) $('err-personas').hidden = true;
-        });
-        $('rsvp-form').addEventListener('submit', function (e) { e.preventDefault(); });
-
-        btnWA.addEventListener('click', function (e) {
-            var falta = false;
-            if (!limpiar(inputNombre.value, 60)) {
-                $('err-nombre').hidden = false; inputNombre.classList.add('error'); inputNombre.focus(); falta = true;
-            }
-            if (!falta && $('r-si').checked && modoNombres && !marcados().length) {
-                $('err-personas').hidden = false; falta = true;
-            }
-            if (falta) e.preventDefault();
-        });
-        inputNombre.addEventListener('input', function () {
-            if (limpiar(inputNombre.value, 60)) { $('err-nombre').hidden = true; inputNombre.classList.remove('error'); }
-        });
-        actualizarWA();
-
-        /* ====== AGREGAR AL CALENDARIO ====== */
-        $('cal-google').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-            + '&text=' + encodeURIComponent(CONFIG.calTitulo)
-            + '&dates=' + CONFIG.calInicio + '/' + CONFIG.calFin
-            + '&details=' + encodeURIComponent(CONFIG.calDetalle)
-            + '&location=' + encodeURIComponent(CONFIG.calLugar);
-
-        function esc(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
-        function fold(line) {
-            var out = [];
-            while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); }
-            out.push(line);
-            return out.join('\r\n');
-        }
-        var ahoraUTC = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-        var ics = [
-            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bautizo Eithan Andre//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-            'BEGIN:VEVENT',
-            'UID:bautizo-eithan-andre-20270116@miguelmtzglz.github.io',
-            'DTSTAMP:' + ahoraUTC,
-            'DTSTART:' + CONFIG.calInicio,
-            'DTEND:' + CONFIG.calFin,
-            'SUMMARY:' + esc(CONFIG.calTitulo),
-            'LOCATION:' + esc(CONFIG.calLugar),
-            'DESCRIPTION:' + esc(CONFIG.calDetalle),
-            'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana es el bautizo de Eithan André', 'END:VALARM',
-            'END:VEVENT', 'END:VCALENDAR'
-        ].map(fold).join('\r\n');
-        $('cal-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 
         /* ====== CONTADOR ====== */
         function dos(n) { return n < 10 ? '0' + n : String(n); }
@@ -1654,6 +1617,19 @@
             if (seg && window.MutationObserver) {
                 new MutationObserver(function () { seg.classList.remove('tic'); void seg.offsetWidth; seg.classList.add('tic'); }).observe(seg, { childList: true, characterData: true, subtree: true });
             }
+        })();
+
+        // Burbujas de agua (toque de bautizo)
+        (function () {
+            Array.prototype.forEach.call(document.querySelectorAll('.burbujas'), function (c) {
+                for (var k = 0; k < 12; k++) {
+                    var e = document.createElement('i'), d = 6 + Math.random() * 14;
+                    e.style.left = (Math.random() * 94 + 2) + '%'; e.style.width = e.style.height = d + 'px';
+                    e.style.setProperty('--t', (9 + Math.random() * 8).toFixed(1) + 's');
+                    e.style.setProperty('--w', (-Math.random() * 14).toFixed(1) + 's');
+                    c.appendChild(e);
+                }
+            });
         })();
 </script>
 </body>
