@@ -1021,6 +1021,52 @@
         #inicio:not(.con-foto) .velo-claro, #inicio:not(.con-foto) .fondo-foto { display: none; }
 
         #inicio:not(.con-foto)::before, #inicio:not(.con-foto)::after { display: none !important; }
+
+        /* ===== Entrada en secuencia + rayos de luz en cada sección ===== */
+        main > .sec .reveal, main > .sec .reveal.d1, main > .sec .reveal.d2, main > .sec .reveal.d3, main > .cierre .reveal { transition-delay: 0s !important; transition-duration: 1.2s; }
+        .js .reveal { filter: blur(14px); transform: translateY(16px); }
+        .rayos-sec { position: absolute; left: 50%; top: 0; width: 190%; height: 60%; transform: translateX(-50%); z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2.4s ease .5s;
+            background: repeating-conic-gradient(from 180deg at 50% 0%, rgba(255,255,255,.55) 0deg 4deg, transparent 4deg 15deg);
+            -webkit-mask-image: radial-gradient(60% 100% at 50% 0%, #000, transparent 75%); mask-image: radial-gradient(60% 100% at 50% 0%, #000, transparent 75%); }
+        main > .sec.vista .rayos-sec, main > .cierre.vista .rayos-sec { opacity: .75; animation: rayosluz2 9s ease-in-out 3s infinite; }
+        @keyframes rayosluz2 { 0%,100% { opacity: .45; } 50% { opacity: .85; } }
+        main > .sec .wrap, main > .cierre .wrap { position: relative; z-index: 2; }
+        @media (prefers-reduced-motion: reduce) { .rayos-sec { display: none; } }
+
+        /* ===== Efectos como en la demo: aparición suave en secuencia, sin rayos en cada sección ===== */
+        .rayos-sec { display: none !important; }
+        .js .reveal { filter: blur(9px); transform: translateY(14px); }
+        main > .sec .reveal, main > .cierre .reveal { transition-duration: 1s; }
+
+        /* ===== Aparición visible al ir navegando ===== */
+        .js .reveal { filter: blur(12px); transform: translateY(24px); }
+        main > .sec .reveal, main > .cierre .reveal { transition-duration: 1.2s; }
+
+        /* ===== Botones de Google Maps ===== */
+        .mapa-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+        .mapa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 18px; border-radius: 999px; font-family: var(--mont); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; -webkit-tap-highlight-color: transparent; }
+        .mapa-btn .pin { width: 18px; height: 18px; flex: none; }
+        .mapa-btn:active { transform: scale(.97); }
+        main > .sec .mapa-prin { background: #1f5a8c !important; color: #fff !important; border: 1px solid #1f5a8c !important; box-shadow: 0 10px 22px -12px rgba(31,90,140,.7) !important; }
+        main > .sec .mapa-prin:hover { background: #174a75 !important; }
+        main > .sec .mapa-sec { background: transparent !important; color: #1f5a8c !important; border: 1px solid rgba(185,154,74,.9) !important; box-shadow: none !important; }
+        main > .sec .mapa-sec:hover { background: rgba(255,255,255,.7) !important; }
+
+        main > .sec .lugar-card { padding: 30px 22px 26px !important; }
+        main > .sec .mapa-prin { background: #fff !important; color: #1f5a8c !important; border: 1px solid rgba(185,154,74,.95) !important; box-shadow: 0 10px 22px -14px rgba(31,90,140,.55) !important; }
+        main > .sec .mapa-prin:hover { background: #f6faff !important; }
+        main > .sec .mapa-sec { border-color: rgba(185,154,74,.55) !important; color: #3c5a74 !important; }
+
+        /* ===== Botón "Abrir invitación" mejorado ===== */
+        #portada .btn-abrir { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; margin-top: 44px; padding: 19px 40px !important; border-radius: 999px !important; background: linear-gradient(135deg, #ffffff, #e2eef9) !important; border: 1px solid #b99a4a !important; color: #1f5a8c !important; font-size: 13px; letter-spacing: .24em; box-shadow: 0 16px 32px -16px rgba(31,90,140,.65), inset 0 0 0 3px rgba(255,255,255,.7) !important; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        #portada .btn-abrir::before { content: ''; position: absolute; inset: -7px; border-radius: 999px; border: 1px solid rgba(185,154,74,.7); pointer-events: none; animation: anillo 2.6s ease-out infinite; }
+        #portada .btn-abrir::after { content: ''; position: absolute; inset: 0; border-radius: 999px; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(240,217,138,.65) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; animation: brillo 3.6s ease-in-out 1.5s infinite; }
+        #portada .btn-abrir svg { width: 22px; height: 22px; color: #a98532; animation: sobre 3.6s ease-in-out infinite; }
+        #portada .btn-abrir:active { transform: scale(.96); }
+        @keyframes anillo { 0% { transform: scale(.97); opacity: .9; } 100% { transform: scale(1.22, 1.5); opacity: 0; } }
+        @keyframes brillo { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+        @keyframes sobre { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 78% { transform: translateY(-3px) rotate(-8deg); } 86% { transform: translateY(-3px) rotate(8deg); } 94% { transform: translateY(0) rotate(0); } }
+        @media (prefers-reduced-motion: reduce) { #portada .btn-abrir::before, #portada .btn-abrir::after, #portada .btn-abrir svg { animation: none; } }
     </style>
 </head>
 <body class="lock">
@@ -1160,7 +1206,10 @@
                     <p class="direccion">Riva Palacio s/n, Col. Centro, C.P. 76600, Tolimán, Qro.</p>
                     <span class="hora">11:00 AM</span>
                     <p class="desc-lugar">Acompáñanos a compartir la bendición de este sacramento.</p>
-                    <a class="btn btn-light" href="https://maps.google.com/?q=Parroquia+de+San+Pedro+Apostol+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Ver ubicación</a>
+                    <div class="mapa-btns">
+                        <a class="mapa-btn mapa-prin" href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Pedro+Apostol+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Ver en Google Maps</span></a>
+                        <a class="mapa-btn mapa-sec" href="https://www.google.com/maps/dir/?api=1&destination=Parroquia+de+San+Pedro+Apostol+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg><span>Cómo llegar</span></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1190,7 +1239,10 @@
                     <span class="hora">2:30 PM</span>
                     <p class="desc-lugar">Nos encantará continuar esta celebración contigo.</p>
                     <!-- PENDIENTE: reemplazar el enlace de Maps por el del lugar exacto (Google Maps > Compartir > Copiar vínculo) -->
-                    <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=Horno+de+cal+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Ver ubicación</a>
+                    <div class="mapa-btns">
+                        <a class="mapa-btn mapa-prin" href="https://www.google.com/maps/search/?api=1&query=Horno+de+cal+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Ver en Google Maps</span></a>
+                        <a class="mapa-btn mapa-sec" href="https://www.google.com/maps/dir/?api=1&destination=Horno+de+cal+Toliman+Queretaro" target="_blank" rel="noopener noreferrer"><svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg><span>Cómo llegar</span></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1441,11 +1493,22 @@
         var elementos = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
         var io = null;
         if ('IntersectionObserver' in window) {
+            // Secuencia: los elementos aparecen uno tras otro (como en la portada), conforme navegas
+            var proximo = 0;
+            var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             io = new IntersectionObserver(function (entradas) {
-                entradas.forEach(function (e) {
-                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                var lote = entradas.filter(function (e) { return e.isIntersecting; })
+                    .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+                lote.forEach(function (e, k) {
+                    var el = e.target; io.unobserve(el);
+                    if (reducido) { el.classList.add('in'); return; }
+                    var ahora = Date.now();
+                    if (proximo < ahora) proximo = ahora + 120;
+                    var espera = Math.min(proximo - ahora, 2600);
+                    proximo = ahora + espera + 230;
+                    setTimeout(function () { el.classList.add('in'); }, espera);
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+            }, { threshold: 0.15, rootMargin: '0px 0px -15% 0px' });
             elementos.forEach(function (el) { io.observe(el); });
         } else {
             elementos.forEach(function (el) { el.classList.add('in'); });
@@ -1456,8 +1519,6 @@
                 if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
             });
         }
-        // Seguro: si por cualquier motivo algo no se reveló, se muestra todo tras unos segundos
-        setTimeout(function () { elementos.forEach(function (el) { el.classList.add('in'); }); }, 6000);
 
         /* ====== TOCADISCOS (sincronizado con la música) ====== */
         (function () {
@@ -1554,10 +1615,10 @@
         (function () {
             var secs = Array.prototype.slice.call(document.querySelectorAll('main > .sec, main > .cierre'));
             secs.forEach(function (el) { var b = document.createElement('div'); b.className = 'banda'; b.setAttribute('aria-hidden', 'true'); el.insertBefore(b, el.firstChild); });
+            secs.forEach(function (el) { var r = document.createElement('div'); r.className = 'rayos-sec'; r.setAttribute('aria-hidden', 'true'); el.insertBefore(r, el.children[1] || null); });
             if (!('IntersectionObserver' in window)) { secs.forEach(function (el) { el.classList.add('vista'); }); return; }
             var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('vista'); }); }, { threshold: 0.25 });
             secs.forEach(function (el) { io.observe(el); });
-            setTimeout(function () { secs.forEach(function (el) { el.classList.add('vista'); }); }, 8000);
         })();
 
         // ===== Efectos extra =====
@@ -1609,7 +1670,6 @@
             var io2 = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('vista'); }); }, { threshold: 0.2 }) : null;
             function observar(el) { if (io2) io2.observe(el); else el.classList.add('vista'); }
             observar(document.querySelector('.cierre'));
-            setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.foto-div, .cierre'), function (e) { e.classList.add('vista'); }); }, 12000);
             // Parallax suave dentro de las fotos
             var fds = Array.prototype.slice.call(document.querySelectorAll('.foto-div'));
             var ticking = false;
