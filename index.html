@@ -1067,6 +1067,13 @@
         @keyframes brillo { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
         @keyframes sobre { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 78% { transform: translateY(-3px) rotate(-8deg); } 86% { transform: translateY(-3px) rotate(8deg); } 94% { transform: translateY(0) rotate(0); } }
         @media (prefers-reduced-motion: reduce) { #portada .btn-abrir::before, #portada .btn-abrir::after, #portada .btn-abrir svg { animation: none; } }
+
+        /* ===== Rayos fijos (sin parpadeo) ===== */
+        .rayos { animation: none !important; opacity: .4 !important; transform: translateX(-50%) !important; }
+        .rayos-sec { animation: none !important; }
+
+        /* ===== Paloma quieta (sin vaivén ni parpadeo) ===== */
+        .paloma-bl svg { animation: none !important; }
     </style>
 </head>
 <body class="lock">
